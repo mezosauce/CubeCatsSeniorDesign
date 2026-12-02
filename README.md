@@ -489,7 +489,16 @@ The slide presentations, run sheet, and advisor feedback records documenting our
 *(To be completed by Elmoataz Abdellah)*
 
 ### 7.2 Matthew Goldsberry — Self-Assessment Essay
-*(To be completed by Matthew Goldsberry)*
+
+This semester I served as the OBC Team Lead for HABSat-1. My main job was coordinating both our Senior Design group and the broader CubeCats OBC team so we stayed on track for course deliverables and the overall mission timeline. On the technical side, I shared ownership of the HABSat-1 system architecture and the club-level documentation, including the operational modes and the `L2` to `L4` requirements. Within senior design, I contributed to our deliverables and took the lead on the requirements and the command API contracts.
+
+My biggest area of growth was learning how to design flight software for hard real-time, resource-constrained systems and how to lead a team through a large-scale software project. On LEOPARDSat-1, two of the common grievances were the monolithic state machine growing hard to maintain and hardware-only testing slowing down development. Carrying those lessons over from the previous project helped guide our processes and designs away from the problems we ran into with LEOPARDSat-1. I also got a lot of time to work on my systems engineering capabilities, documenting the requirements for components across the entirety of the HABSat-1 project.
+
+The decision I am most proud of is moving the image processing to a dedicated Data Processor. Before the split, high-bandwidth payload work risked saturating the Main Computer chip, which also runs the command handling and health monitoring. Isolating that load helps protect the most critical flight functions and gives a clear division of responsibilities.
+
+Something I would do differently is place a stronger emphasis on getting open questions answered sooner. While some of these were out of our control because of blockers from other teams, pending questions left a lot of specific decisions in limbo for a large part of the semester, and some are still to be determined, which made it difficult to fully flesh out designs.
+
+Heading into Spring 2027, the part I am still least certain about is the power draw of the Data Processor under peak load. Our requirements set a 2.50 W baseline target for the whole OBC during active image processing (`L3-OBC-158`), but the final number is still TBD and we have not yet measured the Data Processor running the Chlorophyll Index calculation or loading images into the downlink on real hardware. Because of that, my first priorities are tied to the Data Processor, the static buffer scheme for the `pyld_data` and `imgr_data` queues (Task 001), the Chlorophyll Index algorithm (Task 003), the health API and CAN latency validation (Tasks 004 and 005), and IPC load testing (Task 027). Beyond my own tasks, my goal as lead is to carry the team from design into working prototypes with at least 80% off-target unit test coverage, so future CubeCats members inherit a codebase that is easy to learn.
 
 ### 7.3 Caden O'Leary — Self-Assessment Essay
 
