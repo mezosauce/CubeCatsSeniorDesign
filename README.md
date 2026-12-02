@@ -486,7 +486,12 @@ The slide presentations, run sheet, and advisor feedback records documenting our
 ## 7. Self-Assessment Essays
 
 ### 7.1 Elmoataz Abdellah — Self-Assessment Essay
-*(To be completed by Elmoataz Abdellah)*
+
+Since the beginning of this semester, we have advanced such a long way through the Cube Cats club progress towards the HabSAT-1 mission and the development is seeming even more promising. I know that there is still a very steep deep learning I’m going to go through. But for myself, I have expanded my hardware knowledge exponentially this semester way more than any other semester. Documenting skills are still up to date and I gained a lot of confidence in their professionalism and most importantly, usefulness for the entire team. 
+
+I’m very proud of my ability to effectively deep research into a subject for a personalized and thorough decision for the project. This skill is only being barely tested this semester but for the next upcoming months, this skill will definitely be put to the test. The preperation documenations should help a lot with that. There are a lot of concerns regarding the development of the OBC, but I was informed that these concerns have been accounted for by the combination of OS and Framework choice we’ve made. My current plan now is to do some deep personal research into F-Prime running on FreeRTOS. 
+
+Heading into Spring 2027, I will be taking care of the quality assurance of our final product. This will require me to always stay on task with the development process and be attentive to the risk choices and their possible overhead that comes with. QA subteam design direction towards success is to be attentive and audit critical algorithm choices. 
 
 ### 7.2 Matthew Goldsberry — Self-Assessment Essay
 
