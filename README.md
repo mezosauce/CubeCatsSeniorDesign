@@ -173,51 +173,6 @@ The flight software and system architecture were formalized and validated across
 * [D2 Component Edge Cases & Interface Specification (PDF)](Design_Diagrams/D2_Detailed_Design.pdf) — Subsystem cardinality models, Ground Station telecommand dictionary (`0x00`–`0x16`), 80 component edge cases (`EC-01`–`EC-80`), and FDIR recovery logic.
 * [System Design Diagrams Source (Draw.io)](Design_Diagrams/design_diagrams.drawio) — Complete editable vector source models.
 
-#### High-Level System Architecture Diagram (D0 Representation)
-```mermaid
-flowchart TD
-    subgraph Ground_Segment ["Ground Segment"]
-        GS["UC Ground Station (F Prime GDS / SQLite / React)"]
-    end
-
-    subgraph RF_Links ["Radio Frequency Interfaces"]
-        UHF_Link["UHF Transceiver (435-438 MHz)<br>Encrypted Telecommands / Housekeeping Beacons"]
-        SBand_Link["S-Band Transmitter (2.4 GHz)<br>High-Rate Multispectral Imagery Downlink"]
-    end
-
-    subgraph Avionics_Stack ["HABSat-1 Avionics & Computing Stack"]
-        OBC["Main Computer (EnduroSat OBC Type I)<br>STM32F407VG Cortex-M4F<br>FreeRTOS + NASA F Prime"]
-        DP["Data Processor (RP2350)<br>Dual Cortex-M33 / 520 KB SRAM<br>CI Algorithm & S-Band Streaming"]
-        DS["Data Storage Subsystem<br>SPI MRAM (Critical State / Timers)<br>SPI NAND Flash (Images / Logs)"]
-    end
-
-    subgraph Subsystems ["Spacecraft Subsystems"]
-        EPS["Power Computer (EPS)<br>MPPT, Battery Monitor, Rail Control"]
-        ADCS["ADCS Computer<br>Attitude Sensors, Wheels, Torquers, GPS"]
-        Payload["Optical Payloads<br>Multispectral Imager (620-708 nm)<br>Truth Imager + Imager Adapter"]
-        Deploy["Deployment Mechanisms<br>Burn-Wire Relays & Microswitches"]
-    end
-
-    %% Communications Links
-    GS <-->|RF Uplink / Downlink| UHF_Link
-    SBand_Link -->|RF Downlink| GS
-
-    %% Internal Interconnects
-    UHF_Link <-->|UART (115.2 kbps)| OBC
-    DP -->|SPI (42 MHz DMA)| SBand_Link
-    
-    %% Main Computer Bus Connections
-    OBC <-->|CAN 2.0B (12-Byte Frames)| EPS
-    OBC <-->|CAN 2.0B (12-Byte Frames)| ADCS
-    OBC <-->|CAN 2.0B (12-Byte Frames)| Payload
-    OBC <-->|CAN 2.0B (12-Byte Frames)| DP
-    OBC <-->|SPI (20 MHz) + Mutex| DS
-    DP <-->|SPI (20 MHz) + Mutex| DS
-    Payload -->|High-Speed UART (3 Mbps)| DP
-    OBC -->|Discrete GPIO / Current Clamped| Deploy
-    EPS -.->|Heartbeat Petting / Failover UART| UHF_Link
-```
-
 ---
 
 ### 3.9 Requirements Traceability Matrix
@@ -537,7 +492,20 @@ The slide presentations, run sheet, and advisor feedback records documenting our
 *(To be completed by Matthew Goldsberry)*
 
 ### 7.3 Caden O'Leary — Self-Assessment Essay
-*(To be completed by Caden O'Leary)*
+
+This semester pushed me well outside my comfort zone. 
+Coming into senior design with co-op experience in industrial automation, web dashboards, REST APIs, and SQL databases, I have not worked with anything in the aerospace industry. 
+Serving as OBC Documentation Owner forced me to learn how to structure `L0`–`L4` requirements with immutable IDs, write testable aerospace `"shall"`/`"should"` specifications, maintain consistent D0/D1/D2 Draw.io architecture diagrams, and reason about static memory allocation, bus contention, and Fault Detection, Isolation, and Recovery (FDIR). 
+Recording minutes across nearly every team and advisor meeting also sharpened my ability to distill technical debates into concrete action items and keep a five-person engineering team aligned across 14 weeks.
+
+Looking back, the technical decision I am most proud of is our choice to adopt **FreeRTOS and the NASA F' (F Prime) framework** over a legacy monolithic state machine. 
+Learning from CubeCats' previous LEOPARDSat-1 mission, where a monolithic state machine created a steep onboarding curve and maintenance bottleneck, moving to preemptive priority-based scheduling and F''s static, component-driven ports gives HABSat-1 deterministic fault preemption and a clean structure future club members can inherit. 
+The one decision I would make differently is **starting hands-on STM32, FreeRTOS, and F' bring-up earlier in the Fall** rather than deferring all coding to Spring 2027. 
+Even a small proof-of-concept blinking/CAN-loopback prototype on an STM32 development board would have surface-tested our timing and memory assumptions much earlier.
+
+Heading into Spring 2027, the least certain part of our design is the **Imager-to-Data-Processor high-speed UART transfer and buffer overflow handling during burst captures**. 
+While our D1/D2 specifications define a 3.0 Mbps DMA UART stream with 3x checksum retries and line-sync recovery between the Imager Adapter and the RP2350 Data Processor, we have not yet benchmarked burst frame rates against the RP2350's 520 KB SRAM buffer under simultaneous SPI flash writes or S-Band streaming. 
+As Dr. Hawkins noted during our November 19 review, ensuring that burst image ingestion cannot overflow buffers or silently drop frames will be one of our highest-priority risks to prototype and stress-test early in the Spring semester.
 
 ### 7.4 Seunghun Lee — Self-Assessment Essay
 *(To be completed by Seunghun Lee)*
