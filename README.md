@@ -570,7 +570,11 @@ Going into Spring 2027, my main question is how much image data can build up whi
 
 ### 7.5 Kristen Griessman — Self-Assessment Essay
 
-_(To be completed by Kristen Griessman)_
+I initially joined this team to handle security for the satellite and have also assumed responsibility of the payload subsystem. My biggest contribution for this semester was to determine how the satellite would handle encrypting and decrypting radio signals between itself and the ground station.
+
+I've learnt a lot about the project design phase. This is the biggest and most complex project I've worked on to date, it was a great experience learning how to design something with so many factors to consider.
+
+My main regret from this past semester is that I wasn't able to devote more time to the project due to class load. I'm hoping that over Winter break I can contribute a lot more and that this coming Spring semester will allow for more time with the project as I will have fewer classes. I'm really looking forward to finally diving into the coding portion of this project now that the design phase is about wrapped up.
 
 ---
 
