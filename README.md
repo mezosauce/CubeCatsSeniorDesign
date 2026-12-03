@@ -449,7 +449,7 @@ The Traceability Matrix maps every project requirement (`L0` mission objectives 
 
 ### 5.1 Overview
 
-The design and implementation of satellite flight software operating in the space environment requires careful consideration of real-world constraints spanning economic, professional, legal, cybersecurity, societal, and public safety domains. As part of ABET engineering accreditation, this essay analyzes the major constraints governing the HABSat-1 On-Board Computer project.
+The design and implementation of satellite flight software operating in the space environment requires careful consideration of real-world constraints spanning **ethical, legal, security, diversity and cultural, economic, professional, environmental, and public safety** domains. As part of ABET engineering accreditation, this essay reuses and synthesizes both our Constraints Essay ([Constraints_Essay.md](Constraints_Essay.md)) and our Ethics & Responsible-Use Statement ([Ethics_Statement.md](Ethics_Statement.md), [Assignment 11](Assignments/HW%2311.pdf)).
 
 ### 5.2 Economic Constraints (`CON-01`)
 
@@ -489,6 +489,41 @@ In space systems, hardware faults and radiation-induced Single-Event Upsets (SEU
 - **Bus Node Isolation:** The flight software employs isolated CAN 2.0B interfaces with independent hardware transceivers, preventing a single failed sensor from locking the central communications bus.
 - **Hardware Watchdogs & MRAM Persistence:** Independent hardware watchdog timers on both the Main Computer and Power Computer monitor system health. If an execution hang occurs, the system deterministically resets and reconstructs mission state from radiation-tolerant SPI MRAM without ground intervention.
 - **Deployable Safety:** Deployment mechanisms enforce a strict 30-minute post-ejection inhibit timer (`L2-MIS-071`), hardware PWM current clamping (capped at 2.5 A), and debounced microswitch feedback to prevent battery depletion or structural damage during initial orbital release.
+
+### 5.8 Ethical Responsibility, Privacy & Diversity/Cultural Stewardship
+
+Drawing directly from [Ethics_Statement.md](Ethics_Statement.md) ([Assignment 11](Assignments/HW%2311.pdf)) and the IEEE/ACM Code of Ethics, the HABSat-1 OBC flight software upholds strict ethical, privacy, and community commitments:
+
+- **Ethical Responsibility (Public Welfare & Scientific Integrity):** Harmful Algal Blooms in western Lake Erie threaten municipal drinking water, meaning falsified or corrupted Chlorophyll Index (CI) maps could mislead environmental researchers (`US-02`). To protect data fidelity, the flight software enforces CRC-32 storage integrity (`L4-OBC-224`), arithmetic divide-by-zero fallback to raw frames (`L4-OBC-246`, `EC-73`), and synchronized ECEF/LVLH georeferencing (`L4-OBC-260`).
+- **Privacy & Data Minimization:** Zero PII is collected from the general public; optical hardware and pre-pass software gates (`GSD <= 90 m/pixel`, `L1-SCI-009`, `L4-OBC-237`) physically preclude individual or residential identification, and unjustified fields (`operator_student_id` over RF, `amateur_grid_locator`, and persistent NAND logging of `0x02` frames) were explicitly removed.
+- **Diversity, Cultural & Community Stewardship (`US-03`, `US-04`):** Addressing LEOPARDSat-1 onboarding barriers, we built an open-source (`CON-02`), off-target hardware-mocked unit test suite (`L4-OBC-256`) so future students from diverse backgrounds can contribute without physical lab access. We also honor our commitment to the global amateur radio community (`L1-PRJ-018`, `US-04`) via an unencrypted 49-second housekeeping beacon (`L4-OBC-203`) and a rate-limited UHF digipeater (`L2-MIS-080`, `L4-OBC-207`–`208`).
+
+### 5.9 Attribution List & Responsible AI-Use Disclosure
+
+Full details of our privacy data-flow table, security self-audit, third-party licensing (`Apache-2.0` compatibility), and signed affirmations are maintained in [Ethics_Statement.md](Ethics_Statement.md) and [Assignment 11 (PDF)](Assignments/HW%2311.pdf).
+
+#### Attribution List (Third-Party Libraries, Adapted Code, Datasets & Assets)
+- **Libraries with Source URLs:** NASA F' (`Apache-2.0`, [nasa/fprime](https://github.com/nasa/fprime)), FreeRTOS Kernel (`MIT`, [FreeRTOS/FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel)), ASCON-C (`CC0-1.0`, [ascon/ascon-c](https://github.com/ascon/ascon-c)), STM32CubeF4 (`BSD-3-Clause`, [STMicroelectronics/STM32CubeF4](https://github.com/STMicroelectronics/STM32CubeF4)), Raspberry Pi Pico C/C++ SDK (`BSD-3-Clause`, [raspberrypi/pico-sdk](https://github.com/raspberrypi/pico-sdk)), PyTest (`MIT`, [pytest-dev/pytest](https://github.com/pytest-dev/pytest)), Ruff (`MIT`, [astral-sh/ruff](https://github.com/astral-sh/ruff)), and Cppcheck (`GPL-3.0-or-later`, [danmar/cppcheck](https://github.com/danmar/cppcheck) — invoked strictly as an external CLI process in CI/SITL).
+- **Adapted Code & Algorithms:** (1) `MainComp_Watchdog` and `Svc::TlmChan` patterns adapted from NASA `fprime-examples` (`Apache-2.0`); (2) 32-bit ARM Cortex-M4 bit-interleaved permutation in `Radio_SecurityHandler` adapted from `crypto_aead/ascon128v12/bi32_armv7m` in `ascon/ascon-c` (`CC0-1.0`); (3) 255-byte radio packet structure (`ASM-03`) and command IDs (`0x00`–`0x16`) adapted from UC CubeCats LEOPARDSat-1 heritage specifications; (4) 4-band (620, 650, 680, 708 nm) Chlorophyll Index equation adapted from Wynne & Stumpf in the NOAA NCCOS Lake Erie HAB Forecast System.
+- **Datasets & Usage Restrictions:** (1) CelesTrak NORAD GP/TLE Catalog (`CC-PDDC`, fetched via HTTPS, restricted to `<=10 requests/24 hrs` with local SQLite caching); (2) NOAA NCCOS Lake Erie HAB Archive (17 U.S.C. § 105 Public Domain); (3) Internal 50-scene synthetic 4-band Lake Erie calibration dataset (`Apache-2.0`).
+- **Non-Code Assets:** D0–D2 Draw.io/SVG diagrams authored by the HABSat-1 OBC team (`CC-BY-4.0`); EnduroSat OBC Type I hardware pinout reference (`CON-01`); Inter (`OFL-1.1`) and DejaVu Sans Mono (`Public Domain`) fonts.
+
+#### AI-Use Disclosure
+
+> *"Generative AI tools may be used for drafting and code assistance but not for the design decisions or written analysis that are assessed in this course."*
+
+| Tool | Used By | Task | Assessment | How Verified |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gemini** | Matthew Goldsberry | Proofreading and clarity improvements | Generally Okay | Reviewed by Matthew Goldsberry and Chief Engineer to ensure well-defined requirements. |
+| **Gemini** | Matthew Goldsberry, Caden O'Leary, Elmoataz Abdellah | Assisting with document structure, formatting, and wording based on team-authored content | Generally Okay | Team review of drafted documents for correctness. |
+| **Copilot CLI / AGY CLI** | Caden O'Leary | Converting documents into Markdown and improving repository formatting | Generally Okay | Team review of Markdown files before committing. |
+| **ChatGPT** | Seunghun Lee | Providing KiCad usage guidance and schematic implementation assistance based on circuit designs | Generally Okay | Ran built-in KiCad ERC tests and validated with experienced Electrical Engineers in CubeCats. |
+| **ChatGPT** | Seunghun Lee | Assisting with implementation, debugging, and troubleshooting of team-defined GSE-to-OBC communication simulations using UART/CAN and Docker | Generally Okay | Tested communication through Docker containers, inspected logs, and validated UART command transmission. |
+| **Gemini** | Elmoataz Abdellah | Drafting D# diagrams | Generally Okay | Took AI output and updated/expanded on the diagrams to validate with the team. |
+| **Gemini** | Elmoataz Abdellah | Document structure templating | Generally Okay | Used as a starting point to expand on the document; template verified through implementation. |
+| **Gemini** | Elmoataz Abdellah, Matthew Goldsberry, Caden O'Leary, Seunghun Lee | Trade study search expansion | Generally Okay | Utilized AI as a collaborative search tool for topics and hardware components; all results were subject to human review. |
+
+**Team Member Authorship & Engineering Ownership Affirmation:** All five team members (Matthew Goldsberry, Caden O'Leary, Elmoataz Abdellah, Seunghun Lee, and Kristen Griessman) signed and affirmed in [Assignment 11](Assignments/HW%2311.pdf) that the HABSat-1 OBC system architecture, data model, requirement priorities, and design rationale are the team's own original engineering work.
 
 ---
 
