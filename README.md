@@ -914,94 +914,12 @@ In accordance with the Team Contract, formal senior design coordination meetings
 
 ### 10.4 Evidence of 45 Hours of Effort per Member
 
-In compliance with the senior design curriculum requirement of at least 45 hours of effort per student per semester, individual member work logs are maintained below.
+The senior design curriculum requires at least 45 hours of effort per student per semester. Each member's hours are recorded week by week in their individual design notebook, which serves as the authoritative time log.
 
-#### Matthew Goldsberry — Time Log (Target: >= 45 Hours)
-
-|    Date    | Duration (Hours) | Category / Activity Description                                                   | Running Total (Hours) |
-| :--------: | :--------------: | :-------------------------------------------------------------------------------- | :-------------------: |
-| 09/02/2026 |       3.0        | Team formation, scope definition, and CubeCats OBC integration roadmap            |          3.0          |
-| 09/09/2026 |       3.5        | Team contract drafting, role assignments, and communication protocol setup        |          6.5          |
-| 09/16/2026 |       4.0        | Project constraints analysis, hardware boundary evaluation (EnduroSat OBC Type I) |         10.5          |
-| 09/23/2026 |       4.5        | Stakeholder identification, primary user stories (US-01), and use case UC-01      |         15.0          |
-| 09/30/2026 |       5.0        | High-level system architecture (D0), CAN/UART/SPI interconnect definitions        |         20.0          |
-| 10/07/2026 |       5.5        | Detailed design (D1), F Prime component architecture, FreeRTOS queue allocation   |         25.5          |
-| 10/14/2026 |       5.0        | Component edge case modeling (D2), CAN bus timeout handling, memory budgets       |         30.5          |
-| 10/21/2026 |       4.5        | Peer review analysis, action item resolution, and MRAM architecture updates       |         35.0          |
-| 10/28/2026 |       5.5        | Requirements Document compilation and modal verb standardization                  |         40.5          |
-| 11/04/2026 |       5.0        | Unified Technical Specification creation and traceability matrix mapping          |         45.5          |
-| 11/11/2026 |       4.5        | Test Plan formulation, 182 test cases definition, and measurable criteria         |         50.0          |
-| 11/19/2026 |       3.5        | Presentation deck preparation, run sheet rehearsal, and advisor meeting           |         53.5          |
-| **Total**  |     **53.5**     | **Senior Design Effort Completed to Date**                                        |    **>= 45 Hours**    |
-
-#### Caden O'Leary — Time Log (Target: >= 45 Hours)
-
-|    Date    | Duration (Hours) | Category / Activity Description                                            | Running Total (Hours) |
-| :--------: | :--------------: | :------------------------------------------------------------------------- | :-------------------: |
-| 09/02/2026 |       3.0        | Team alignment, repository initialization, and notebook setup              |          3.0          |
-| 09/09/2026 |       3.5        | Team contract formulation, documentation owner guidelines                  |          6.5          |
-| 09/16/2026 |       4.0        | Economic and professional constraint essay drafting                        |         10.5          |
-| 09/23/2026 |       4.5        | User stories formulation (US-02 limnology focus), use case UC-01 flows     |         15.0          |
-| 09/30/2026 |       4.5        | D0 protocol lines diagram documentation, interface specifications          |         19.5          |
-| 10/07/2026 |       5.0        | D1 data modeling, power subsystem SPI interface requirements               |         24.5          |
-| 10/14/2026 |       4.5        | D2 edge case failure matrix, battery voltage spike documentation           |         29.0          |
-| 10/21/2026 |       4.0        | Peer review review sessions with DigiDarts and StreetSmart                 |         33.0          |
-| 10/28/2026 |       5.0        | Requirements Document formatting, verification method classifications      |         38.0          |
-| 11/04/2026 |       5.0        | Technical Specification documentation, wire framing tables                 |         43.0          |
-| 11/11/2026 |       4.5        | Test plan documentation, power rail test cases compilation                 |         47.5          |
-| 11/19/2026 |       4.0        | Presentation deck formatting, abstract revisions, advisor feedback logging |         51.5          |
-| **Total**  |     **51.5**     | **Senior Design Effort Completed to Date**                                 |    **>= 45 Hours**    |
-
-#### Elmoataz Abdellah — Time Log (Target: >= 45 Hours)
-
-|    Date    | Duration (Hours) | Category / Activity Description                                     | Running Total (Hours) |
-| :--------: | :--------------: | :------------------------------------------------------------------ | :-------------------: |
-| 09/02/2026 |       3.0        | Team formation, git repository setup, and branch policies           |          3.0          |
-| 09/09/2026 |       3.5        | Team contract review, QA/test owner assignment                      |          6.5          |
-| 09/16/2026 |       4.0        | Security and legal constraint research (ITAR / radio licensing)     |         10.5          |
-| 09/23/2026 |       4.5        | Acceptance criteria drafting (AC-01.1 to AC-01.3)                   |         15.0          |
-| 09/30/2026 |       5.0        | ADCS 12-byte CAN frame definition and SITL requirements             |         20.0          |
-| 10/07/2026 |       5.5        | Detailed design D1, F Prime `Svc::TlmChan` configuration for ADCS   |         25.5          |
-| 10/14/2026 |       5.0        | ASCON-128 cryptographic tag validation and replay protection design |         30.5          |
-| 10/21/2026 |       4.5        | Peer review analysis and power battery monitor interface correction |         35.0          |
-| 10/28/2026 |       5.0        | Requirements Document trace mapping and QA verification             |         40.0          |
-| 11/04/2026 |       5.0        | Ground station SQLite database schema definition (`habsat_gds.db`)  |         45.0          |
-| 11/11/2026 |       5.0        | Test Plan compilation, cryptographic test cases (TC-129 to TC-130)  |         50.0          |
-| 11/19/2026 |       3.5        | Presentation rehearsal, technical Q&A preparation (Radiation/FDIR)  |         53.5          |
-| **Total**  |     **53.5**     | **Senior Design Effort Completed to Date**                          |    **>= 45 Hours**    |
-
-#### Seunghun "Ethan" Lee — Time Log
-
-|    Date    | Duration (Hours) | Category / Activity Description                                       | Running Total (Hours) |
-| :--------: | :--------------: | :-------------------------------------------------------------------- | :-------------------: |
-| 09/02/2026 |       3.0        | Architecture scoping, CubeCats avionics compatibility review          |          3.0          |
-| 09/09/2026 |       3.5        | Team contract, software architect roles and technical ground rules    |          6.5          |
-| 09/16/2026 |       4.0        | Open-source tooling evaluation (FreeRTOS vs Zephyr trade study)       |         10.5          |
-| 09/23/2026 |       4.5        | Secondary stakeholder user stories (US-03 future club members)        |         15.0          |
-| 09/30/2026 |       5.0        | Dual-processor trade study (ADR-001 RP2350 coprocessor addition)      |         20.0          |
-| 10/07/2026 |       5.5        | Pass execution sequencer O(1) scheduling algorithm design             |         25.5          |
-| 10/14/2026 |       5.0        | Dual-tier storage architecture (SPI MRAM + NAND Flash wear leveling)  |         30.5          |
-| 10/21/2026 |       4.5        | Peer review updates, persistent storage block additions               |         35.0          |
-| 10/28/2026 |       5.0        | Requirements Document baseline review and hardware constraint mapping |         40.0          |
-| 11/04/2026 |       5.0        | Technical Specification ADR documentation, UART/SPI streaming design  |         45.0          |
-| 11/11/2026 |       5.0        | Storage and pass sequencer test cases formulation (TC-042, TC-071)    |         50.0          |
-| 11/19/2026 |       3.5        | Presentation rehearsal, slides 5-6 delivery, advisor feedback review  |         53.5          |
-| **Total**  |     **53.5**     | **Senior Design Effort Completed to Date**                            |    **>= 45 Hours**    |
-
-#### Kristen Griessman — Time Log
-
-|    Date    | Duration (Hours) | Category / Activity Description                                                   | Running Total (Hours) |
-| :--------: | :--------------: | :-------------------------------------------------------------------------------- | :-------------------: |
-| 09/02/2026 |       3.0        | Project initialization, security domain research for nanosatellites               |          3.0          |
-| 09/09/2026 |       3.5        | Team contract agreement, security ownership scope definition                      |          6.5          |
-| 09/16/2026 |       4.0        | Security constraints analysis, unauthorized command risks evaluation              |         10.5          |
-| 09/23/2026 |       4.5        | Hidden stakeholder user stories (US-04 amateur radio compliance)                  |         15.0          |
-| 09/30/2026 |       4.5        | D0 command security interfaces, ASCON-AEAD128 protocol evaluation                 |         19.5          |
-| 10/07/2026 |       5.0        | D1 security validation handler, critical two-step token contracts                 |         24.5          |
-| 10/14/2026 |       5.5        | D2 telecommand tables (0x00-0x16) and security edge cases (EC-33 to EC-35)        |         30.0          |
-| 10/21/2026 |       4.5        | Peer review sessions, color-coded subsystem legend implementation                 |         34.5          |
-| 10/28/2026 |       5.0        | Security and export compliance requirement verification (`L4-OBC-185-189`)        |         39.5          |
-| 11/04/2026 |       5.0        | Ground Station telemetry API JSON schemas specification (`GET /api/v1/telemetry`) |         44.5          |
-| 11/11/2026 |       5.0        | Security test cases compilation (TC-079, TC-185 to TC-189, TC-306)                |         49.5          |
-| 11/19/2026 |       4.0        | Presentation rehearsal, slides 9-10 delivery, security Q&A responses              |         53.5          |
-| **Total**  |     **53.5**     | **Senior Design Effort Completed to Date**                                        |    **>= 45 Hours**    |
+| Member               | Design Notebook (Time Log)                                                              | Total Hours |
+| :------------------- | :-------------------------------------------------------------------------------------- | :---------: |
+| Matthew Goldsberry   | [goldsberry_notebook.md](notebooks/goldsberry_notebook.md)                              |    78.5     |
+| Caden O'Leary        | [oleary_notebook.md](notebooks/oleary_notebook.md)                                      |    82.5     |
+| Elmoataz Abdellah    | [abdellah_notebook.md](notebooks/abdellah_notebook.md)                                  |     ~95     |
+| Seunghun "Ethan" Lee | [lee_notebook.md](notebooks/lee_notebook.md)                                            |     ~75     |
+| Kristen Griessman    | No notebook (different section). Hours from meeting log and self report                 |     ~50     |
